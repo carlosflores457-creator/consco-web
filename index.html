@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cons Co. Muebles y Decoración, Texcoco. Cocinas, roperos, vanitys, comedores, salas y más. Pide por WhatsApp al 56 5611 4812.">
+<link rel="icon" href="img/logo.webp">
+<title>Cons Co. Muebles y Decoración</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, friendly family furniture shop in Texcoco, cheerful like its gummy-bear logo
+   IDEA the store's own round sticker logo: scalloped badge, raspberry rim, purple lettering, yellow ring
+   PICTURE hero = big logo badge floating over a fan of real product photos from the catalog
+   COLOUR purple #4a1d6e fields, raspberry #d81b60 support, sunshine #ffd84d accent, pink #ffe3ee tint, white ground
+   TYPE Fredoka (rounded, like the logo lettering) + Nunito
+   LAYOUT laptop: text left, badge+photos right inside purple band; phone: title, picture, buttons */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#170c22);--ink:light-dark(#24122f,#f6eefb);--soft:light-dark(#6d5a78,#c4b3cf);--pur:#4a1d6e;--pur2:#36124f;--ras:#d81b60;--sun:#ffd84d;--pink:light-dark(#ffe3ee,#2a1436);--card:light-dark(#ffffff,#221330);--line:light-dark(#efe2f2,#3b2649);--wa:#1fa855}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance;font-weight:600}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:19px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{font-size:18px;color:var(--soft);max-width:40em;margin-top:10px}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:700 16px Nunito,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer;white-space:nowrap}
+.btn:focus-visible,.chip:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.thumb:focus-visible,.ph:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.wa{background:var(--wa);color:#fff}.wa:hover{background:#178a45}
+.sunb{background:var(--sun);color:#2b1240}.sunb:hover{background:#ffe27a}
+.ghost{border-color:currentColor;color:inherit;background:transparent}.ghost:hover{background:color-mix(in srgb,currentColor 12%,transparent)}
+.ico{width:20px;height:20px;flex:none}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--pur2);color:#fff}
+nav .in{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap;padding:8px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font:600 20px Fredoka,sans-serif}
+.brand img{width:44px;height:44px}
+.links{display:flex;gap:2px 18px;flex-wrap:wrap;margin-left:auto;font-weight:700}
+.links a{text-decoration:none;padding:10px 0;opacity:.88}.links a:hover{opacity:1;color:var(--sun)}
+/* hero */
+.hero{background:var(--pur);color:#fff;position:relative;overflow:hidden}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 48px;align-items:center}
+.hero h1{font-size:clamp(40px,5.6vw,68px);font-weight:700}
+.hero h1 span{display:block;font-size:.5em;color:var(--sun);margin-top:10px;font-weight:600}
+.hero p{font-size:18px;color:#eadcf5;margin-top:18px;max-width:30em}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.facts{display:flex;gap:10px 28px;flex-wrap:wrap;margin-top:28px;color:#eadcf5}
+.facts b{display:block;font:600 30px Fredoka,sans-serif;color:#fff}
+.stage{position:relative;height:clamp(320px,40vw,470px)}
+.stage .pc{position:absolute;width:46%;aspect-ratio:1;background:#fff;border-radius:22px;padding:10px;box-shadow:0 14px 30px rgba(20,0,40,.35)}
+.stage .pc img{width:100%;height:100%;object-fit:contain}
+.stage .p1{left:0;top:4%;transform:rotate(-6deg)}
+.stage .p2{right:0;top:0;transform:rotate(5deg)}
+.stage .p3{left:10%;bottom:0;transform:rotate(4deg)}
+.stage .p4{right:6%;bottom:4%;transform:rotate(-4deg)}
+.badge{position:absolute;left:50%;top:50%;width:min(44%,220px);transform:translate(-50%,-50%);filter:drop-shadow(0 10px 22px rgba(20,0,40,.45))}
+@media(prefers-reduced-motion:no-preference){.badge{animation:bob 5s ease-in-out infinite}@keyframes bob{50%{transform:translate(-50%,-54%) rotate(-3deg)}}}
+/* categories */
+.cats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:12px;margin-top:24px}
+.cat{background:var(--pink);border:0;border-radius:18px;padding:12px 12px 14px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;display:flex;flex-direction:column;gap:8px}
+.cat:hover{outline:2px solid var(--ras)}
+.cat img{aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px;width:100%}
+.cat b{font:600 17px Fredoka,sans-serif}
+.cat small{color:var(--soft);font-size:13px}
+/* catalog */
+.catalog{background:var(--pink)}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
+.tools{display:flex;gap:10px;flex-wrap:wrap}
+input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;min-height:48px}
+#q{width:min(100%,300px)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:18px 0 6px;scrollbar-width:thin}
+.chip{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:700 15px Nunito,sans-serif;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--pur);border-color:var(--pur);color:#fff}
+.count{color:var(--soft);font-size:15px;margin:10px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:16px}
+.item{background:var(--card);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ph{display:block;width:100%;aspect-ratio:1;background:#fff;border:0;padding:10px;cursor:zoom-in}
+.ph img{width:100%;height:100%;object-fit:contain}
+.thumbs{display:flex;gap:6px;padding:8px 12px 0}
+.thumb{width:48px;height:48px;border-radius:10px;border:2px solid var(--line);background:#fff;padding:2px;cursor:pointer}
+.thumb[aria-pressed=true]{border-color:var(--ras)}
+.thumb img{width:100%;height:100%;object-fit:contain}
+.body{padding:12px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.code{font-size:13px;color:var(--soft);font-weight:700}
+.dims{display:flex;flex-wrap:wrap;gap:4px 6px}
+.dims span{font-size:13px;background:var(--pink);border-radius:8px;padding:2px 8px;white-space:nowrap}
+.spec{font-size:14px;color:var(--soft)}
+.price{margin-top:auto;padding-top:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.price b{font:600 26px Fredoka,sans-serif;color:var(--ras);white-space:nowrap}
+.price em{font-style:normal;font-weight:700;color:var(--soft)}
+.ask{font-weight:800;color:var(--wa);text-decoration:none;padding:8px 0;white-space:nowrap}
+.ask:hover{text-decoration:underline}
+.empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--soft)}
+.more{display:flex;justify-content:center;margin-top:22px}
+/* promos */
+.promo{background:var(--ras);color:#fff}
+.promos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.pr{background:#fff;color:#2b1240;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;align-items:center;padding:12px}
+.pr img{width:110px;height:110px;object-fit:contain}
+.pr big{display:block;font:600 26px Fredoka,sans-serif;color:var(--ras)}
+.pr s{color:#7b6a86;font-size:14px}
+.promo .note{color:#ffe3ee}
+.pr-big{grid-column:1/-1;grid-template-columns:minmax(0,1fr);padding:clamp(22px,3vw,36px);border:4px dashed var(--sun)}
+.pr-big h3{font-size:clamp(24px,3vw,34px);line-height:1.15;margin:8px 0 10px;color:var(--pur)}
+.pmes{display:inline-block;background:var(--sun);color:#2b1240;font-weight:800;border-radius:999px;padding:4px 14px}
+.pend{color:#7b6a86;font-size:14px;margin-bottom:14px}
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+.about p+p{margin-top:12px}
+.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.why4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.why4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.why div{background:var(--pink);border-radius:18px;padding:18px}
+.why b{display:block;font:600 19px Fredoka,sans-serif;color:var(--pur);margin-bottom:4px}
+:root[data-theme=dark] .why b{color:var(--sun)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .why b{color:var(--sun)}}
+.refs{margin-top:28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:12px}
+.ref{border:2px dashed var(--line);border-radius:18px;padding:18px;color:var(--soft)}
+.ref strong{display:block;color:var(--ink);margin-bottom:4px}
+/* delivery */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px;counter-reset:s}
+.steps div{border-top:4px solid var(--sun);padding-top:14px}
+.steps b{font:600 20px Fredoka,sans-serif;display:block;margin-bottom:6px}
+/* contact */
+.contact{background:var(--pur);color:#fff}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.info{display:grid;gap:0;margin-top:22px}
+.info div{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.18)}
+.info span{color:#d9c6ea}
+.info a{color:var(--sun);font-weight:700}
+form{display:grid;gap:12px;background:#fff;color:#2b1240;border-radius:22px;padding:22px}
+form input,form select,form textarea{background:#fff;color:#2b1240;border-color:#e3d4ea}
+label{font-weight:800;font-size:15px;display:grid;gap:6px}
+textarea{min-height:100px;resize:vertical}
+.map{margin-top:36px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 24px;align-items:center;background:rgba(255,255,255,.08);border-radius:22px;padding:22px}
+.pin{width:64px;height:64px}
+.map p{font-size:18px}
+.gmap{display:block;width:100%;height:340px;border:0;border-radius:22px;margin-top:18px;background:#eee}
+footer{background:var(--pur2);color:#e5d5f0;font-size:15px}
+footer .in{display:flex;flex-wrap:wrap;gap:14px 32px;align-items:center;justify-content:space-between}
+footer img{width:56px;height:56px}
+.float{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.float svg{width:32px;height:32px}
+/* zoom */
+#zoom{position:fixed;inset:0;z-index:40;background:rgba(15,5,25,.92);display:none;place-items:center;padding:16px;cursor:zoom-out}
+#zoom.on{display:grid}
+#zoom img{max-width:100%;max-height:100%;object-fit:contain;background:#fff;border-radius:12px}
+@media(max-width:900px){.hero .in,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.promos,.steps{grid-template-columns:minmax(0,1fr)}.stage{max-width:520px;width:100%;margin:0 auto}}
+@media(max-width:600px){.links{margin-left:0;width:100%;font-size:15px;gap:0 14px}.cta .btn{flex:1}.map{grid-template-columns:minmax(0,1fr)}.why{grid-template-columns:minmax(0,1fr)}#q{width:100%}.tools{width:100%}.tools>*{flex:1}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Principal"><div class="in">
+  <a class="brand" href="#inicio"><img src="img/logo.webp" alt="">Cons Co.</a>
+  <div class="links"><a href="#catalogo">Catálogo</a><a href="#promociones">Promociones</a><a href="#contacto">Horario</a><a href="#entregas">Entregas</a><a href="#contacto">Contacto</a></div>
+</div></nav>
+
+<header class="band hero" id="inicio"><div class="in">
+  <div>
+    <h1>Muebles para toda tu casa<span>Cocinas, roperos, vanitys, comedores, salas y más</span></h1>
+    <p>Somos Cons Co. Muebles y Decoración, en el centro de Texcoco. Muebles de MDF y melamina con las medidas claras para que elijas el que mejor queda en tu espacio.</p>
+    <div class="cta">
+      <a class="btn wa js-wa" href="#" data-msg="Hola Cons Co., quiero información sobre sus muebles."><svg class="ico" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><use href="#wa-i"/></svg>Escríbenos por WhatsApp</a>
+      <a class="btn sunb" href="#catalogo">Ver catálogo</a>
+    </div>
+    <div class="facts"><div><b id="nProd">88</b>modelos</div><div><b id="nCat">15</b>tipos de mueble</div><div><b>Texcoco</b>Edo. de México</div></div>
+  </div>
+  <div class="stage" id="stage" aria-hidden="true">
+    <img class="badge" src="img/logo.webp" alt="">
+  </div>
+</div></header>
+
+<section class="band" aria-labelledby="h-cats"><div class="in">
+  <h2 id="h-cats">¿Qué estás buscando?</h2>
+  <div class="cats" id="cats"></div>
+</div></section>
+
+<section class="band catalog" id="catalogo"><div class="in">
+  <div class="bar">
+    <div><h2>Catálogo</h2><p class="lead">Precios en pesos mexicanos. Toca una foto para verla en grande.</p></div>
+    <div class="tools">
+      <input id="q" type="search" placeholder="Buscar mueble o código" aria-label="Buscar mueble o código">
+      <select id="ord" aria-label="Ordenar"><option value="asc">Precio: menor a mayor</option><option value="desc">Precio: mayor a menor</option><option value="cat">Por categoría</option></select>
+    </div>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por tipo de mueble"></div>
+  <p class="count" id="count" aria-live="polite"></p>
+  <div class="grid" id="grid"><p class="empty">Cargando catálogo…</p></div>
+  <div class="more"><button class="btn ghost" id="more" type="button" hidden>Ver más muebles</button></div>
+  
+</div></section>
+
+<section class="band promo" id="promociones"><div class="in">
+  <h2>Promociones de temporada</h2>
+  <p class="lead" style="color:#ffe3ee" id="promoLead">Aprovecha los precios especiales de la temporada.</p>
+  <div class="promos" id="promos"></div>
+  
+</div></section>
+
+<section class="band" id="nosotros"><div class="in">
+  <h2>Por qué Cons Co.</h2>
+  <div class="why why4" style="margin-top:22px">
+    <div><b>Medidas claras</b>Largo, alto y fondo de cada modelo, con foto de dimensiones.</div>
+    <div><b>Muchos modelos</b>Más de 85 muebles en 15 tipos distintos.</div>
+    <div><b>Varios colores</b>Pregunta por los acabados disponibles de cada mueble.</div>
+    <div><b>Tienda física</b>Visítanos en Juárez Sur 314 A, Centro de Texcoco.</div>
+  </div>
+</div></section>
+
+<section class="band" id="entregas" style="background:var(--pink)"><div class="in">
+  <h2>Cómo entregamos</h2>
+  <div class="steps">
+    <div><b>Entrega a pie de calle</b>Llevamos tu mueble al domicilio acordado, a pie de calle. No incluye subirlo por escaleras, elevador o ventanas.</div>
+    <div><b>Revísalo al recibir</b>Antes de firmar, revisa modelo, color, cantidad, puertas, cajones y herrajes junto con quien entrega.</div>
+    <div><b>7 días para reportar</b>Si notas un daño o faltante, avísanos dentro de 7 días naturales con tu folio y fotos. Tu garantía sigue vigente.</div>
+  </div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="in">
+  <div class="cgrid">
+    <div>
+      <h2>Contacto</h2>
+      <p style="margin-top:12px;color:#eadcf5">Cotiza, pregunta por colores o aparta tu mueble. Te contestamos por WhatsApp.</p>
+      <div class="info">
+        <div><span>WhatsApp</span><a class="js-wa" href="#" data-msg="Hola Cons Co., quiero una cotización.">56 5611 4812</a></div>
+        <div><span>Teléfono</span><b>56 5611 4812</b></div>
+        <div><span>Facebook</span><a href="https://www.facebook.com/share/1FN6htNZ7d/" target="_blank" rel="noopener">Cons Co. Muebles y decoración</a></div>
+        <div><span>Dirección</span><b>Juárez Sur 314 A, Col. Centro, Texcoco, Estado de México</b></div>
+        <div><span>Horario</span><b>Lunes a viernes de 11:00 a 19:00<br>Sábados y domingos de 12:00 a 18:00</b></div>
+      </div>
+    </div>
+    <form id="f">
+      <h3>Pide tu cotización</h3>
+      <label for="n">Tu nombre<input id="n" required autocomplete="name"></label>
+      <label for="m">Mueble que te interesa<select id="m"><option value="">Todavía no sé</option></select></label>
+      <label for="t">Mensaje<textarea id="t" placeholder="Color, medidas de tu espacio, colonia de entrega…"></textarea></label>
+      <button class="btn wa" type="submit">Enviar por WhatsApp</button>
+      <p id="fmsg" style="font-size:14px;color:#6d5a78" aria-live="polite">Se abre WhatsApp con tu mensaje listo para enviar.</p>
+    </form>
+  </div>
+  <div class="map" id="ubicacion">
+    <svg class="pin" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 60C32 60 10 38 10 24a22 22 0 0 1 44 0c0 14-22 36-22 36z" fill="#ffd84d"/><circle cx="32" cy="24" r="9" fill="#4a1d6e"/></svg>
+    <div><h3>Ubicación</h3><p>Juárez Sur 314 A, Col. Centro, Texcoco, Estado de México</p></div>
+    <a class="btn sunb" href="https://www.google.com/maps/search/?api=1&query=Ju%C3%A1rez%20Sur%20314%20Centro%20Texcoco%20Estado%20de%20M%C3%A9xico" target="_blank" rel="noopener">Cómo llegar</a>
+  </div>
+  <iframe class="gmap" title="Mapa de Cons Co. en Texcoco" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Ju%C3%A1rez%20Sur%20314%2C%20Centro%2C%20Texcoco%2C%20Estado%20de%20M%C3%A9xico&output=embed"></iframe>
+</div></section>
+
+<footer class="band" style="padding-block:28px"><div class="in">
+  <div style="display:flex;align-items:center;gap:12px"><img src="img/logo.webp" alt="Logo de Cons Co."><span>© 2026 Cons Co. Muebles y Decoración</span></div>
+  <span>Juárez Sur 314 A, Centro, Texcoco · Tel. 56 5611 4812</span>
+</div></footer>
+
+<a class="float js-wa" href="#" data-msg="Hola Cons Co., quiero información." aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><use href="#wa-i"/></svg></a>
+<div id="zoom" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa-i" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></symbol></svg>
+
+<script>
+{
+const WA = '525656114812';
+const ORDER = ['Cocinas','Alacenas','Desayunadores','Porta garrafones','Roperos y clósets','Cajoneras','Zapateras y baúles','Recámaras','Vanitys y tocadores','Comedores','Bufeteros','Salas','Mesas de centro','Salas de espera','Escritorios'];
+const PAGE = 24;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + Math.round(n).toLocaleString('es-MX');
+const waUrl = msg => 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+const $ = id => document.getElementById(id);
+
+let all = [], cur = 'Todos', shown = PAGE;
+
+const card = p => {
+  const imgs = p.img;
+  return `<article class="item" data-code="${esc(p.code)}">
+    <button class="ph" type="button" aria-label="Ampliar foto de ${esc(p.name)}"><img src="${esc(imgs[0].src)}" alt="${esc(p.name)}" loading="lazy"></button>
+    ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((m,i)=>`<button class="thumb" type="button" data-src="${esc(m.src)}" aria-pressed="${i===0}" aria-label="${m.dim?'Ver medidas':'Ver foto '+(i+1)}"><img src="${esc(m.src)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+    <div class="body">
+      <span class="code">${esc(p.sub)} · Código ${esc(p.code)}</span>
+      <h3>${esc(p.name)}</h3>
+      ${p.med.length ? `<div class="dims">${p.med.map(m=>`<span>${esc(m)}</span>`).join('')}</div>` : ''}
+      ${p.spec ? `<p class="spec">${esc(p.spec)}</p>` : ''}
+      <div class="price">${p.price ? `<b>${money(p.price)}</b>` : `<em>Precio por WhatsApp</em>`}
+        <a class="ask" href="${waUrl('Hola Cons Co., me interesa el mueble '+p.code+' ('+p.name+').')}" target="_blank" rel="noopener">Pedir por WhatsApp</a></div>
+    </div></article>`;
+};
+
+const list = () => {
+  const t = $('q').value.trim().toLowerCase();
+  let l = all.filter(p => (cur==='Todos' || p.sub===cur) && (!t || (p.name+' '+p.code+' '+p.sub+' '+p.spec).toLowerCase().includes(t)));
+  const pr = p => p.price ?? 1e9;
+  if ($('ord').value==='asc') l.sort((a,b)=>pr(a)-pr(b));
+  else if ($('ord').value==='desc') l.sort((a,b)=>(b.price??-1)-(a.price??-1));
+  else l.sort((a,b)=>ORDER.indexOf(a.sub)-ORDER.indexOf(b.sub) || pr(a)-pr(b));
+  return l;
+};
+const draw = () => {
+  const l = list();
+  $('grid').innerHTML = l.length ? l.slice(0, shown).map(card).join('') : '<p class="empty">No encontramos muebles con esa búsqueda.</p>';
+  $('count').textContent = l.length + (l.length===1 ? ' mueble' : ' muebles') + (cur==='Todos' ? '' : ' en ' + cur);
+  $('more').hidden = l.length <= shown;
+};
+const subs = () => ORDER.filter(s => all.some(p => p.sub===s));
+const drawChips = () => { $('chips').innerHTML = ['Todos', ...subs()].map(c => `<button class="chip" type="button" data-c="${esc(c)}" aria-pressed="${c===cur}">${esc(c)}</button>`).join(''); };
+const pick = c => { cur = c; shown = PAGE; drawChips(); draw(); };
+
+const start = data => {
+  all = data;
+  $('nProd').textContent = all.length;
+  $('nCat').textContent = subs().length;
+  const firstOf = s => all.find(p => p.sub===s);
+  $('cats').innerHTML = subs().map(s => `<button class="cat" type="button" data-c="${esc(s)}"><img src="${esc(firstOf(s).img[0].src)}" alt="" loading="lazy"><b>${esc(s)}</b><small>${all.filter(p=>p.sub===s).length} modelos</small></button>`).join('');
+  const hero = ['2040','5140','5160','4090'].map(c => all.find(p => p.code===c && p.img.length)).filter(Boolean);
+  $('stage').insertAdjacentHTML('afterbegin', hero.map((p,i)=>`<div class="pc p${i+1}"><img src="${esc(p.img[0].src)}" alt=""></div>`).join(''));
+
+  $('m').insertAdjacentHTML('beforeend', [...all].sort((a,b)=>a.name.localeCompare(b.name,'es')).map(p => `<option>${esc(p.code+' · '+p.name)}</option>`).join(''));
+  drawChips(); draw();
+  fetch('promos.json').then(r => r.ok ? r.json() : []).catch(() => []).then(showPromos);
+};
+
+const fdate = d => { const [y,m,dd] = String(d).split('-').map(Number); return new Date(y, m-1, dd).toLocaleDateString('es-MX', {day:'numeric', month:'long'}); };
+const showPromos = promos => {
+  const today = new Date(); today.setHours(0,0,0,0);
+  const live = promos.filter(p => { const ok = d => { const [y,m,dd] = String(d).split('-').map(Number); return new Date(y,m-1,dd); }; return (!p.desde || ok(p.desde) <= today) && (!p.hasta || ok(p.hasta) >= today); });
+  if (!live.length) { $('promos').innerHTML = '<p style="font-size:18px">Pregunta por WhatsApp por las promociones de este mes.</p>'; bindWa(); return; }
+  $('promos').innerHTML = live.map(pr => {
+    const p = all.find(x => x.code === String(pr.code)) || {};
+    const img = pr.img || (p.img && p.img[0].src);
+    const base = p.price;
+    const now = pr.precio || (base && pr.descuento ? base * (1 - pr.descuento) : null);
+    const name = pr.titulo || p.name || 'Promoción';
+    if (!pr.code) return `<div class="pr pr-big"><div><span class="pmes">${esc(pr.mes || 'Promoción del mes')}</span><h3>${esc(pr.titulo || '')}</h3>${pr.texto ? `<p>${esc(pr.texto)}</p>` : ''}${pr.hasta ? `<p class="pend">Válida hasta el ${esc(fdate(pr.hasta))}</p>` : ''}<a class="btn wa js-wa" href="#" data-msg="${esc('Hola Cons Co., quiero apartar un mueble con la promoción: ' + (pr.titulo || '') )}">Apartar por WhatsApp</a></div></div>`;
+    return `<div class="pr">${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : '<span></span>'}<div><h3>${esc(name)}</h3>${now ? `<big>${money(now)}</big>` : ''}${now && base && now < base ? `<s>Antes ${money(base)}</s>` : ''}${pr.texto ? `<p style="font-size:14px;margin-top:4px">${esc(pr.texto)}</p>` : ''}${pr.hasta ? `<p style="font-size:13px;color:#7b6a86">Válida hasta el ${esc(fdate(pr.hasta))}</p>` : ''}<a class="ask js-wa" href="#" data-msg="${esc('Hola Cons Co., me interesa la promoción: ' + name + (pr.code ? ' (' + pr.code + ')' : '') + '.')}">Apartar por WhatsApp</a></div></div>`;
+  }).join('');
+  bindWa();
+};
+
+const bindWa = () => document.querySelectorAll('.js-wa').forEach(a => { a.href = waUrl(a.dataset.msg || 'Hola Cons Co.'); a.target = '_blank'; a.rel = 'noopener'; });
+
+$('chips').addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) pick(b.dataset.c); });
+$('cats').addEventListener('click', e => { const b = e.target.closest('.cat'); if (!b) return; pick(b.dataset.c); $('catalogo').scrollIntoView(); });
+$('q').addEventListener('input', () => { shown = PAGE; draw(); });
+$('ord').addEventListener('change', draw);
+$('more').addEventListener('click', () => { shown += PAGE; draw(); });
+
+const zoom = $('zoom');
+$('grid').addEventListener('click', e => {
+  const t = e.target.closest('.thumb');
+  if (t) { const it = t.closest('.item'); it.querySelector('.ph img').src = t.dataset.src; it.querySelectorAll('.thumb').forEach(x => x.setAttribute('aria-pressed', x===t)); return; }
+  const ph = e.target.closest('.ph');
+  if (ph) { zoom.querySelector('img').src = ph.querySelector('img').src; zoom.classList.add('on'); }
+});
+zoom.addEventListener('click', () => zoom.classList.remove('on'));
+document.addEventListener('keydown', e => { if (e.key==='Escape') zoom.classList.remove('on'); });
+
+$('f').addEventListener('submit', e => {
+  e.preventDefault();
+  const n = $('n').value.trim(), m = $('m').value, t = $('t').value.trim();
+  const msg = `Hola Cons Co., soy ${n}.` + (m ? ` Me interesa: ${m}.` : '') + (t ? ` ${t}` : '');
+  const a = document.createElement('a'); a.href = waUrl(msg); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  $('fmsg').textContent = 'Si WhatsApp no se abrió, escríbenos al 56 5611 4812.';
+});
+
+bindWa();
+fetch('products.json').then(r => r.json()).then(start).catch(() => { $('grid').innerHTML = '<p class="empty">No se pudo cargar el catálogo. Recarga la página.</p>'; });
+}
+</script>
+</body>
+</html>
