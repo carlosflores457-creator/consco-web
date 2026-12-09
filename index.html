@@ -98,6 +98,11 @@ input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);background:va
 .ask:hover{text-decoration:underline}
 .empty{grid-column:1/-1;text-align:center;padding:40px;color:var(--soft)}
 .more{display:flex;justify-content:center;margin-top:22px}
+.pals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
+.pals figure{margin:0;background:var(--pink);border-radius:20px;padding:10px}
+.pals .pal{aspect-ratio:auto;height:340px;border-radius:14px;background:#fff}
+.pals figcaption{font:600 19px Fredoka,sans-serif;padding:10px 6px 4px}
+@media(max-width:900px){.pals{grid-template-columns:minmax(0,1fr)}.pals .pal{height:auto}}
 /* promos */
 .promo{background:var(--ras);color:#fff}
 .promos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:24px}
@@ -159,7 +164,7 @@ footer img{width:56px;height:56px}
 
 <nav aria-label="Principal"><div class="in">
   <a class="brand" href="#inicio"><img src="img/logo.webp" alt="">Cons Co.</a>
-  <div class="links"><a href="#catalogo">Catálogo</a><a href="#promociones">Promociones</a><a href="#contacto">Horario</a><a href="#entregas">Entregas</a><a href="#contacto">Contacto</a></div>
+  <div class="links"><a href="#catalogo">Catálogo</a><a href="#colores">Colores</a><a href="#promociones">Promociones</a><a href="#contacto">Horario</a><a href="#entregas">Entregas</a><a href="#contacto">Contacto</a></div>
 </div></nav>
 
 <header class="band hero" id="inicio"><div class="in">
@@ -195,6 +200,16 @@ footer img{width:56px;height:56px}
   <div class="grid" id="grid"><p class="empty">Cargando catálogo…</p></div>
   <div class="more"><button class="btn ghost" id="more" type="button" hidden>Ver más muebles</button></div>
   
+</div></section>
+
+<section class="band" id="colores"><div class="in">
+  <h2>Colores disponibles</h2>
+  <p class="lead">Elige el acabado de tu mueble. Toca una paleta para verla en grande y pregunta por WhatsApp qué colores hay para el modelo que te interesa.</p>
+  <div class="pals">
+    <figure><button class="ph pal" type="button" aria-label="Ampliar paleta de melamina"><img src="img/colores-melamina.webp" alt="Paleta de colores de melamina" loading="lazy"></button><figcaption>Melamina</figcaption></figure>
+    <figure><button class="ph pal" type="button" aria-label="Ampliar paleta de MDF"><img src="img/colores-mdf.webp" alt="Paleta de colores de muebles de MDF" loading="lazy"></button><figcaption>MDF pintado</figcaption></figure>
+    <figure><button class="ph pal" type="button" aria-label="Ampliar paleta de tapicería"><img src="img/colores-tapiceria.webp" alt="Paleta de colores de tapicería" loading="lazy"></button><figcaption>Tapicería</figcaption></figure>
+  </div>
 </div></section>
 
 <section class="band promo" id="promociones"><div class="in">
@@ -350,6 +365,7 @@ $('ord').addEventListener('change', draw);
 $('more').addEventListener('click', () => { shown += PAGE; draw(); });
 
 const zoom = $('zoom');
+document.querySelector('.pals').addEventListener('click', e => { const b = e.target.closest('.pal'); if (b) { zoom.querySelector('img').src = b.querySelector('img').src; zoom.classList.add('on'); } });
 $('grid').addEventListener('click', e => {
   const t = e.target.closest('.thumb');
   if (t) { const it = t.closest('.item'); it.querySelector('.ph img').src = t.dataset.src; it.querySelectorAll('.thumb').forEach(x => x.setAttribute('aria-pressed', x===t)); return; }
