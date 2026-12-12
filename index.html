@@ -109,9 +109,11 @@ input,select,textarea{font:15px Montserrat,sans-serif;color:var(--ink);backgroun
 .item{background:#fff;display:flex;flex-direction:column}
 .ph{display:block;width:100%;aspect-ratio:1;background:#fff;border:1px solid var(--line);padding:12px;cursor:zoom-in}
 .item:hover .ph{border-color:#bbb}
+.nph{position:absolute;right:8px;bottom:8px;background:rgba(26,26,26,.78);color:#fff;font-size:11px;font-weight:600;padding:3px 8px;border-radius:999px;letter-spacing:.03em}
 .ph{position:relative;overflow:hidden}
 .ph img{position:absolute;inset:8%;width:84%;height:84%;object-fit:contain}
-.thumbs{display:flex;gap:6px;padding-top:8px}
+.thumbs{display:flex;gap:6px;padding-top:8px;overflow-x:auto;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+.thumb{flex:none}
 .thumb{width:46px;height:46px;border:1px solid var(--line);background:#fff;padding:2px;cursor:pointer}
 .thumb[aria-pressed=true]{border-color:var(--ink)}
 .thumb img{width:100%;height:100%;object-fit:contain}
@@ -362,7 +364,7 @@ let all = [], cur = 'Todos', shown = PAGE;
 const card = p => {
   const imgs = p.img;
   return `<article class="item" data-code="${esc(p.code)}">
-    <button class="ph" type="button" aria-label="Ampliar foto de ${esc(p.name)}"><img src="${esc(imgs[0].src)}" alt="${esc(p.name)}" loading="lazy"></button>
+    <button class="ph" type="button" aria-label="Ampliar foto de ${esc(p.name)}"><img src="${esc(imgs[0].src)}" alt="${esc(p.name)}" loading="lazy">${imgs.length > 1 ? `<span class="nph">${imgs.length} fotos</span>` : ''}</button>
     ${imgs.length > 1 ? `<div class="thumbs">${imgs.map((m,i)=>`<button class="thumb" type="button" data-src="${esc(m.src)}" aria-pressed="${i===0}" aria-label="${m.dim?'Ver medidas':'Ver foto '+(i+1)}"><img src="${esc(m.src)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
     <div class="body">
       <span class="code">${esc(p.sub)} · Código ${esc(p.code)}</span>
