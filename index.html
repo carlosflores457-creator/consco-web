@@ -173,6 +173,20 @@ footer .logo{width:72px;height:72px;margin-bottom:12px}
 .float{position:fixed;right:max(14px,env(safe-area-inset-right));bottom:max(14px,env(safe-area-inset-bottom));z-index:30;width:56px;height:56px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .float svg{width:30px;height:30px}
 /* zoom */
+#pedido{position:fixed;inset:0;z-index:45;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;padding:12px;overflow-y:auto}
+#pedido.on{display:flex}
+.pbox{position:relative;background:#fff;width:min(100%,460px);max-height:calc(100vh - 24px);overflow-y:auto;padding:20px;display:grid;gap:12px;border-radius:6px;margin:auto}
+.pclose{position:absolute;right:8px;top:6px;border:0;background:none;font-size:30px;line-height:1;cursor:pointer;color:var(--ink);padding:4px 10px}
+.phead{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:center;padding-right:30px}
+.phead img{width:72px;height:72px;object-fit:contain;border:1px solid var(--line);background:#fff}
+.pprice{color:var(--acc);font-size:18px}
+.pbox fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.pbox legend{font-weight:600;font-size:13px;margin-bottom:6px;width:100%}
+.opt{display:flex;flex-direction:row;align-items:center;gap:6px;border:1px solid var(--line);padding:8px 14px;border-radius:999px;cursor:pointer;font-weight:600}
+.opt:has(input:checked){border-color:var(--ink);background:var(--sand)}
+.pbox small{font-weight:500}.pbox small a{color:var(--acc)}
+.pbox textarea{min-height:76px}
+.pnote{font-size:12px;color:var(--soft);text-align:center}
 #zoom{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.9);display:none;place-items:center;padding:16px;cursor:zoom-out}
 #zoom.on{display:grid}
 #zoom img{max-width:100%;max-height:100%;object-fit:contain;background:#fff}
@@ -345,6 +359,23 @@ footer .logo{width:72px;height:72px;margin-bottom:12px}
 
 <a class="float js-wa" href="#" data-msg="Hola Cons Co., quiero información." aria-label="Escríbenos por WhatsApp"><svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><use href="#wa-i"/></svg></a>
 <div id="zoom" role="dialog" aria-label="Foto ampliada"><img alt=""></div>
+<div id="pedido" role="dialog" aria-modal="true" aria-labelledby="pd-t">
+  <form id="pf" class="pbox">
+    <button type="button" class="pclose" id="pclose" aria-label="Cerrar">×</button>
+    <div class="phead"><img id="pd-img" alt=""><div><span class="code" id="pd-c"></span><h3 id="pd-t"></h3><b class="pprice" id="pd-p"></b></div></div>
+    <label>Tu nombre<input id="pd-n" required autocomplete="name"></label>
+    <fieldset><legend>Material</legend>
+      <label class="opt"><input type="radio" name="pd-m" value="MDF" required>MDF</label>
+      <label class="opt"><input type="radio" name="pd-m" value="Melamina">Melamina</label>
+      <label class="opt"><input type="radio" name="pd-m" value="No sé, quiero asesoría">No sé</label>
+    </fieldset>
+    <label>Color del mueble<input id="pd-col" required placeholder="Ej. blanco, nogal, gris…"><small><a href="#colores" id="pd-vc">Ver colores disponibles</a></small></label>
+    <label>¿Para qué fecha lo necesitas?<input id="pd-f" type="date" required></label>
+    <label>Dirección exacta de entrega<textarea id="pd-d" required placeholder="Calle, número, colonia, municipio y alguna referencia"></textarea></label>
+    <button class="btn wa" type="submit"><svg class="ico" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><use href="#wa-i"/></svg>Enviar pedido por WhatsApp</button>
+    <p class="pnote">Se abre WhatsApp con tu pedido listo. Solo presiona enviar.</p>
+  </form>
+</div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa-i" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></symbol></svg>
 
@@ -372,7 +403,7 @@ const card = p => {
       ${p.med.length ? `<div class="dims">${p.med.map(m=>`<span>${esc(m)}</span>`).join('')}</div>` : ''}
       ${p.spec ? `<p class="spec">${esc(p.spec)}</p>` : ''}
       <div class="price">${p.price ? `<b>${money(p.price)}</b>` : `<em>Precio por WhatsApp</em>`}
-        <a class="btn wa ask" href="${waUrl('Hola Cons Co., me interesa el mueble '+p.code+' ('+p.name+').')}" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><use href="#wa-i"/></svg>Pedir</a></div>
+        <button class="btn wa ask" type="button" data-k="${esc(p.sub+'|'+p.code)}"><svg class="ico" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><use href="#wa-i"/></svg>Pedir</button></div>
     </div></article>`;
 };
 
@@ -442,7 +473,38 @@ $('more').addEventListener('click', () => { shown += PAGE; draw(); });
 
 const zoom = $('zoom');
 document.querySelector('.pals').addEventListener('click', e => { const b = e.target.closest('.pal'); if (b) { zoom.querySelector('img').src = b.querySelector('img').src; zoom.classList.add('on'); } });
+let pd = null;
+const today = () => { const d = new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+const openPedido = p => {
+  pd = p;
+  $('pd-img').src = p.img[0].src; $('pd-c').textContent = p.sub + ' · Código ' + p.code;
+  $('pd-t').textContent = p.name; $('pd-p').textContent = p.price ? money(p.price) : '';
+  $('pd-f').min = today();
+  $('pedido').classList.add('on'); document.body.style.overflow = 'hidden';
+  setTimeout(() => $('pd-n').focus(), 50);
+};
+const closePedido = () => { $('pedido').classList.remove('on'); document.body.style.overflow = ''; };
+$('pclose').addEventListener('click', closePedido);
+$('pedido').addEventListener('click', e => { if (e.target.id === 'pedido') closePedido(); });
+$('pd-vc').addEventListener('click', closePedido);
+document.addEventListener('keydown', e => { if (e.key==='Escape') closePedido(); });
+$('pf').addEventListener('submit', e => {
+  e.preventDefault();
+  const m = (document.querySelector('input[name="pd-m"]:checked') || {}).value || '';
+  const f = $('pd-f').value ? fdate($('pd-f').value) + ' de ' + $('pd-f').value.slice(0,4) : '';
+  const msg = 'Hola Cons Co., quiero pedir este mueble:\n' +
+    '• Mueble: ' + pd.name + ' (código ' + pd.code + ', ' + pd.sub + ')' + (pd.price ? ' – ' + money(pd.price) : '') + '\n' +
+    '• Material: ' + m + '\n' +
+    '• Color: ' + $('pd-col').value.trim() + '\n' +
+    '• Fecha en que lo necesito: ' + f + '\n' +
+    '• Dirección de entrega: ' + $('pd-d').value.trim() + '\n' +
+    '• Nombre: ' + $('pd-n').value.trim();
+  const a = document.createElement('a'); a.href = waUrl(msg); a.target = '_blank'; a.rel = 'noopener'; document.body.appendChild(a); a.click(); a.remove();
+  closePedido();
+});
 $('grid').addEventListener('click', e => {
+  const k = e.target.closest('.ask');
+  if (k) { const [sub, code] = k.dataset.k.split('|'); const p = all.find(x => x.sub===sub && x.code===code); if (p) openPedido(p); return; }
   const t = e.target.closest('.thumb');
   if (t) { const it = t.closest('.item'); it.querySelector('.ph img').src = t.dataset.src; it.querySelectorAll('.thumb').forEach(x => x.setAttribute('aria-pressed', x===t)); return; }
   const ph = e.target.closest('.ph');
