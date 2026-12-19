@@ -200,7 +200,7 @@ footer .logo{width:72px;height:72px;margin-bottom:12px}
       <a class="btn line" href="./#catalogo">Ver catálogo</a>
     </div>
   </div>
-  <div id="map" role="region" aria-label="Mapa: el punto de salida en negro y tu entrega en rosa"></div>
+  <div id="map" role="region" aria-label="Mapa: tu lugar de entrega en rosa"></div>
 </div></section>
 
 <section class="how wrap band"><div class="in">
@@ -229,6 +229,10 @@ const SALIDA = 100;         // pesos por salida
 const POR_TRAMO = 100;      // pesos por cada tramo
 const TRAMO_KM = 10;        // kilómetros por tramo
 const DESCUENTO = 100;      // se resta al costo calculado (Carlos, 19 dic 2026)
+/* Zona Texcoco centro: a menos de ZONA_KM en línea recta de la tienda (Juárez Sur 314 A) se resta DESCUENTO_ZONA */
+const TIENDA = {lat: 19.5114, lng: -98.8829};
+const ZONA_KM = 3;
+const DESCUENTO_ZONA = 200;
 /* Punto de salida de los envíos */
 const ORIGEN = {lat: 19.6824, lng: -99.0158};
 const WA = '525656114812';
@@ -237,9 +241,12 @@ const MUNS = ['Tecámac','Ecatepec de Morelos','Texcoco','Zumpango','Tizayuca','
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '$' + Math.round(n).toLocaleString('es-MX');
-const costo = km => {
+const lineal = (a, b) => { const R = 6371, r = x => x * Math.PI / 180, dl = r(b.lat - a.lat), dg = r(b.lng - a.lng);
+  const h = Math.sin(dl / 2) ** 2 + Math.cos(r(a.lat)) * Math.cos(r(b.lat)) * Math.sin(dg / 2) ** 2; return 2 * R * Math.asin(Math.sqrt(h)); };
+const costo = (km, dest) => {
   const tramos = Math.max(1, Math.ceil(km / TRAMO_KM - 1e-9));
-  return {tramos, total: Math.max(0, SALIDA + tramos * POR_TRAMO - DESCUENTO)};
+  const desc = lineal(dest, TIENDA) <= ZONA_KM ? DESCUENTO_ZONA : DESCUENTO;
+  return {tramos, total: Math.max(0, SALIDA + tramos * POR_TRAMO - desc)};
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
@@ -250,11 +257,10 @@ const FIELDS = ['calle', 'colonia', 'mun', 'edo', 'cp'];
 try { const s = JSON.parse(localStorage.getItem('consco-flete') || '{}'); FIELDS.forEach(k => { if (s[k]) $(k).value = s[k]; }); } catch (e) {}
 const remember = () => { try { localStorage.setItem('consco-flete', JSON.stringify(Object.fromEntries(FIELDS.map(k => [k, $(k).value])))); } catch (e) {} };
 
-const map = L.map('map', {scrollWheelZoom: false}).setView([ORIGEN.lat, ORIGEN.lng], 10);
+const map = L.map('map', {scrollWheelZoom: false}).setView([19.60, -98.95], 10);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(map);
 const icon = c => L.divIcon({className: '', html: '<div class="pin ' + c + '"></div>', iconSize: [24, 24], iconAnchor: [12, 24]});
-L.marker([ORIGEN.lat, ORIGEN.lng], {icon: icon('o'), title: 'Salida'}).addTo(map).bindTooltip('Cons Co. (salida)');
-let destM = null, line = null;
+let destM = null;
 
 const say = (t, err) => { $('msg').textContent = t; $('msg').className = err ? 'err' : ''; };
 const busy = b => { $('go').disabled = b; $('go').textContent = b ? 'Calculando…' : 'Calcular mi flete'; };
@@ -285,7 +291,7 @@ async function buscar(a) {
 }
 
 async function ruta(lat, lng) {
-  const u = 'https://router.project-osrm.org/route/v1/driving/' + ORIGEN.lng + ',' + ORIGEN.lat + ';' + lng + ',' + lat + '?overview=full&geometries=geojson';
+  const u = 'https://router.project-osrm.org/route/v1/driving/' + ORIGEN.lng + ',' + ORIGEN.lat + ';' + lng + ',' + lat + '?overview=false';
   const r = await fetch(u);
   if (!r.ok) throw new Error('route');
   const d = await r.json();
@@ -305,10 +311,8 @@ async function calcular(lat, lng, label, aprox) {
   try {
     const r = await ruta(lat, lng);
     const km = r.distance / 1000;
-    const {total} = costo(km);
-    if (line) line.remove();
-    line = L.geoJSON(r.geometry, {style: {color: '#c2185b', weight: 5, opacity: .85}}).addTo(map);
-    map.fitBounds(line.getBounds(), {padding: [30, 30]});
+    const {total} = costo(km, {lat, lng});
+    map.setView([lat, lng], Math.max(map.getZoom(), 15));
     $('total').textContent = money(total);
     $('detail').innerHTML = '<p class="km">' + km.toLocaleString('es-MX', {maximumFractionDigits: 1}) + ' km de recorrido</p>'
       + '<p class="dest">Entrega: ' + esc(label) + '</p>';
