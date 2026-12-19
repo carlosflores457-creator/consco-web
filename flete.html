@@ -3,108 +3,232 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Calculadora de flete · Cons Co.</title>
-<meta name="description" content="Calcula el costo de envío de tu mueble desde la fábrica en San Pedro Atzompa, Tecámac, hasta tu domicilio.">
+<title>Calculadora de flete · Cons Co. Muebles y Decoración</title>
+<meta name="description" content="Calcula cuánto cuesta llevar tu mueble a tu casa. $100 de salida más $100 por cada 10 km desde nuestra fábrica en Tecámac.">
 <meta name="theme-color" content="#1a1a1a">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_MX">
+<meta property="og:title" content="Calculadora de flete · Cons Co.">
+<meta property="og:description" content="Escribe tu dirección y conoce al momento el costo de envío de tu mueble.">
+<meta property="og:image" content="https://carlosflores457-creator.github.io/consco-web/img/og.jpg">
 <link rel="icon" href="img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
+/* Same palette and type as index.html: white + warm sand, charcoal ink, raspberry for prices only. */
 :root{--bg:#fff;--ink:#1a1a1a;--soft:#666;--sand:#f5f1ec;--sand2:#ebe4da;--line:#e6e1da;--acc:#c2185b;--acc2:#a3134b;--wa:#1fa855;--wa2:#178a45}
 *{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Montserrat,system-ui,sans-serif;overflow-x:clip}
-h1,h2{line-height:1.15;margin:0;font-weight:600}
-h1{font-size:clamp(24px,3vw,34px)}
+img{max-width:100%;display:block}
+h1,h2,h3{line-height:1.15;margin:0;text-wrap:balance;font-weight:600}
+h2{font-size:clamp(22px,2.6vw,30px);text-transform:uppercase;letter-spacing:.06em}
 p{margin:0}
 a{color:inherit}
 .wrap{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.band{padding-block:clamp(36px,5vw,64px)}
 .in{max-width:1280px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:4px;font:600 14px Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
+.btn:disabled{opacity:.65;cursor:wait}
+.btn:focus-visible,input:focus-visible,select:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.dark{background:var(--ink);color:#fff}.dark:hover{background:#000}
+.wa{background:var(--wa);color:#fff}.wa:hover{background:var(--wa2)}
+.line{border-color:var(--ink);color:var(--ink);background:transparent}.line:hover{background:var(--ink);color:#fff}
+.ico{width:18px;height:18px;flex:none}
+/* top bar + header (as on the home page) */
 .topbar{background:var(--ink);color:#fff;font-size:13px}
-.topbar .in{display:flex;justify-content:center;padding-block:8px;text-align:center}
+.topbar .in{display:flex;gap:6px 18px;justify-content:center;flex-wrap:wrap;padding-block:8px;text-align:center}
 .topbar a{color:#fff;font-weight:600}
-.hdr{background:#fff;border-bottom:1px solid var(--line)}
-.hrow{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-block:10px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.hdr{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:14px 24px;padding-block:10px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex:none}
 .brand img{width:52px;height:52px}
 .brand span{font-weight:700;font-size:18px;letter-spacing:.08em;line-height:1.1}
 .brand small{display:block;font-weight:500;font-size:11px;letter-spacing:.12em;color:var(--soft)}
-.back{font-weight:600;font-size:13px;text-decoration:none;text-transform:uppercase;letter-spacing:.04em}
-main{padding-block:clamp(24px,4vw,48px)}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:start}
-@media(max-width:860px){.grid{grid-template-columns:minmax(0,1fr)}}
-.lead{color:var(--soft);margin-top:8px}
-form{margin-top:20px;display:grid;gap:10px}
-label{font-weight:600;font-size:13px}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-input{flex:1 1 220px;font:16px Montserrat,sans-serif;min-height:46px;padding:0 12px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border-radius:4px;font:600 14px Montserrat,sans-serif;letter-spacing:.04em;text-transform:uppercase;text-decoration:none;border:1.5px solid transparent;cursor:pointer;white-space:nowrap}
-.btn:disabled{opacity:.6;cursor:wait}
-.btn:focus-visible,input:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.dark{background:var(--ink);color:#fff}.dark:hover{background:#000}
-.wa{background:var(--wa);color:#fff}.wa:hover{background:var(--wa2)}
-.hint{font-size:13px;color:var(--soft)}
-#msg{font-size:14px;min-height:1.4em}
+.hact{display:flex;gap:16px;align-items:center;margin-left:auto;font-size:13px;font-weight:600}
+.hact a{text-decoration:none;display:flex;align-items:center;gap:6px}
+@media(max-width:520px){.hact .txt{display:none}}
+.menu{border-top:1px solid var(--line)}
+.menu .in{display:flex;gap:4px 26px;overflow-x:auto;scrollbar-width:none;font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.05em}
+.menu .in::-webkit-scrollbar{display:none}
+.menu a{flex:none;padding:12px 0;text-decoration:none;border-bottom:2px solid transparent}
+.menu a:hover{border-bottom-color:var(--ink)}
+.menu a[aria-current]{border-bottom-color:var(--acc);color:var(--acc)}
+/* hero with the form */
+.hero{background:var(--sand)}
+.hero .in{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 56px;align-items:center}
+@media(max-width:900px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.kick{font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.hero h1{font-size:clamp(30px,4.2vw,50px);font-weight:700;margin-top:10px;letter-spacing:-.01em}
+.hero .txt p{font-size:17px;color:#444;margin-top:16px;max-width:32em}
+.price{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.price span{background:#fff;border-radius:4px;padding:10px 14px;font-size:14px;font-weight:500}
+.price b{color:var(--acc);font-size:18px;display:block;line-height:1.2}
+.card{background:#fff;border-radius:6px;padding:clamp(20px,3vw,32px);box-shadow:0 10px 30px rgba(26,26,26,.08)}
+.card h2{font-size:15px;letter-spacing:.08em;margin-bottom:16px}
+.fg{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
+.fg label{display:grid;gap:6px;font-size:13px;font-weight:600;grid-column:span 6}
+.fg .h{grid-column:span 3}.fg .t{grid-column:span 3}.fg .f{grid-column:span 3}
+@media(max-width:520px){.fg .h,.fg .t,.fg .f{grid-column:span 6}}
+.fg em{font-style:normal;font-weight:500;color:var(--soft)}
+input,select{width:100%;font:16px Montserrat,sans-serif;min-height:50px;padding:0 14px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink)}
+input:hover,select:hover{border-color:#cfc6ba}
+input::placeholder{color:#9a948c}
+.fg .btn{grid-column:span 6;width:100%;margin-top:4px;font-size:15px}
+#msg{font-size:14px;min-height:1.4em;margin-top:12px}
 #msg.err{color:var(--acc2);font-weight:600}
-#opts{display:grid;gap:6px}
-.opt{text-align:left;font:14px/1.4 Montserrat,sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:4px;background:#fff;color:var(--ink);cursor:pointer;min-height:44px}
+#opts{display:grid;gap:6px;margin-top:8px}
+.opt{text-align:left;font:14px/1.4 Montserrat,sans-serif;padding:12px 14px;border:1.5px solid var(--line);border-radius:4px;background:var(--sand);color:var(--ink);cursor:pointer;min-height:44px}
 .opt:hover{border-color:var(--ink)}
-.res{margin-top:20px;background:var(--sand);border-radius:6px;padding:20px}
-.res[hidden]{display:none}
-.total{font-size:clamp(36px,5vw,48px);font-weight:700;color:var(--acc);line-height:1.05}
-.km{font-weight:600;margin-top:4px}
-.brk{margin:14px 0 0;padding:0;list-style:none;border-top:1px solid var(--sand2)}
-.brk li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--sand2);font-size:14px}
+/* result + map */
+.rgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:stretch}
+@media(max-width:900px){.rgrid{grid-template-columns:minmax(0,1fr)}}
+.res{background:var(--sand);border-radius:6px;padding:clamp(20px,3vw,32px);display:flex;flex-direction:column}
+.res .lab{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.total{font-size:clamp(44px,6vw,64px);font-weight:700;color:var(--acc);line-height:1.05;margin-top:6px}
+.km{font-weight:600;margin-top:6px}
+.dest{font-size:13px;color:var(--soft);margin-top:4px}
+.warn{font-size:13px;background:#fff;border-left:3px solid var(--acc);padding:8px 12px;margin-top:12px}
+.warn[hidden]{display:none}
+.brk{margin:16px 0 0;padding:0;list-style:none;border-top:1px solid var(--sand2)}
+.brk li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--sand2);font-size:14px}
+.brk li:last-child{font-weight:700}
 .brk b{white-space:nowrap}
-.res .btn{margin-top:16px;width:100%}
-#map{height:min(70vh,560px);min-height:340px;border-radius:6px;border:1px solid var(--line);background:var(--sand)}
-.rules{margin-top:22px;font-size:13px;color:var(--soft)}
-.rules b{color:var(--ink)}
-.pin{width:22px;height:22px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
+.res .acts{display:grid;gap:10px;margin-top:auto;padding-top:20px}
+.empty{color:var(--soft);font-size:15px;margin-top:10px}
+#map{min-height:420px;height:100%;border-radius:6px;border:1px solid var(--line);background:var(--sand);z-index:0}
+.pin{width:24px;height:24px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.4)}
 .pin.o{background:var(--ink)}.pin.d{background:var(--acc)}
-footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:var(--soft)}
+/* how it works + tariff */
+.how{background:var(--sand)}
+.sec-h{margin-bottom:22px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;color:#444;font-size:14px}
+@media(max-width:760px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps div{background:#fff;padding:22px;border-top:3px solid var(--ink)}
+.steps b{font-size:15px;display:block;margin-bottom:6px;text-transform:uppercase;letter-spacing:.04em;color:var(--ink)}
+.tar{margin-top:28px;background:#fff;padding:22px;border-radius:4px}
+.tar h3{font-size:15px;text-transform:uppercase;letter-spacing:.06em}
+.tar p{font-size:14px;color:#444;margin-top:6px}
+.trow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+@media(max-width:600px){.trow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.trow div{border:1px solid var(--line);border-radius:4px;padding:10px 12px;font-size:13px}
+.trow b{display:block;color:var(--acc);font-size:18px}
+/* footer (as on the home page) */
+footer{background:var(--ink);color:#cfcfcf;font-size:14px}
+.fgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:28px}
+@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr)}}
+footer h4{color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 12px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer a{color:#cfcfcf;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+footer .logo{width:72px;height:72px;margin-bottom:12px}
+.copy{border-top:1px solid #333;margin-top:28px;padding-top:18px;font-size:12px;color:#999}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa-i" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></symbol></svg>
 
-<div class="topbar wrap"><div class="in"><a id="topWa" href="https://wa.me/525656114812" target="_blank" rel="noopener">¿Dudas con tu envío? WhatsApp 56 5611 4812</a></div></div>
+<div class="topbar wrap"><div class="in">
+  <span>Envíos a domicilio desde nuestra fábrica en Tecámac</span>
+  <a href="https://wa.me/525656114812" target="_blank" rel="noopener">¿Dudas? WhatsApp 56 5611 4812</a>
+</div></div>
 
-<header class="hdr wrap"><div class="in hrow">
-  <a class="brand" href="./"><img src="img/logo.webp" alt=""><span>CONS CO<small>MUEBLES &amp; DECORACIÓN</small></span></a>
-  <a class="back" href="./">← Catálogo</a>
-</div></header>
-
-<main class="wrap"><div class="in grid">
-  <section>
-    <h1>Calcula el costo de tu flete</h1>
-    <p class="lead">Escribe la dirección de entrega. Medimos la distancia en carretera desde nuestra fábrica en San Pedro Atzompa, Tecámac.</p>
-
-    <form id="f" autocomplete="off">
-      <label for="addr">Dirección de entrega</label>
-      <div class="row">
-        <input id="addr" type="text" placeholder="Calle, número, colonia, municipio" required>
-        <button class="btn dark" id="go" type="submit">Calcular</button>
-      </div>
-      <p class="hint">También puedes tocar el mapa o arrastrar el pin rosa para marcar el punto exacto.</p>
-      <p id="msg" role="status" aria-live="polite"></p>
-      <div id="opts"></div>
-    </form>
-
-    <div class="res" id="res" hidden>
-      <div class="total" id="total">$0</div>
-      <p class="km" id="km"></p>
-      <p class="hint" id="dest"></p>
-      <ul class="brk" id="brk"></ul>
-      <a class="btn wa" id="waBtn" href="#" target="_blank" rel="noopener">Pedir mi envío por WhatsApp</a>
+<header class="hdr">
+  <div class="wrap"><div class="in hrow">
+    <a class="brand" href="./"><img src="img/logo.webp" alt=""><span>CONS CO<small>MUEBLES &amp; DECORACIÓN</small></span></a>
+    <div class="hact">
+      <a href="./#contacto"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><span class="txt">Tienda</span></a>
+      <a href="https://wa.me/525656114812" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 32 32" fill="var(--wa)" aria-hidden="true"><use href="#wa-i"/></svg><span class="txt">WhatsApp</span></a>
     </div>
+  </div></div>
+  <nav class="menu wrap" aria-label="Secciones"><div class="in">
+    <a href="./#catalogo">Catálogo</a>
+    <a href="./#promociones">Promociones</a>
+    <a href="./#entregas">Cómo entregamos</a>
+    <a href="flete.html" aria-current="page">Calcula tu flete</a>
+    <a href="./#contacto">Contacto</a>
+  </div></nav>
+</header>
 
-    <p class="rules">Cómo se calcula: <b>$100 de salida</b> más <b>$100 por cada 10 km</b> de recorrido (cada tramo iniciado cuenta completo). La distancia es aproximada; confirmamos el costo final por WhatsApp.</p>
-  </section>
+<section class="hero wrap band"><div class="in">
+  <div class="txt">
+    <span class="kick">Calculadora de flete</span>
+    <h1>¿Cuánto cuesta llevar tu mueble a casa?</h1>
+    <p>Escribe tu dirección y te decimos al momento el costo del envío, medido en carretera desde nuestra fábrica en San Pedro Atzompa, Tecámac.</p>
+    <div class="price">
+      <span><b>$100</b>de salida</span>
+      <span><b>+ $100</b>por cada 10 km</span>
+    </div>
+  </div>
 
-  <section><div id="map" role="region" aria-label="Mapa de la ruta"></div></section>
-</div></main>
+  <form class="card" id="f" autocomplete="on" novalidate>
+    <h2>¿A dónde lo llevamos?</h2>
+    <div class="fg">
+      <label for="calle">Calle y número
+        <input id="calle" name="street-address" autocomplete="address-line1" placeholder="Ej. Av. Juárez 25">
+      </label>
+      <label class="h" for="colonia">Colonia o barrio
+        <input id="colonia" name="colonia" autocomplete="address-level3" placeholder="Ej. Centro">
+      </label>
+      <label class="h" for="mun">Municipio o alcaldía
+        <input id="mun" name="municipio" list="muns" autocomplete="address-level2" placeholder="Ej. Ecatepec" required>
+      </label>
+      <label class="f" for="edo">Estado
+        <select id="edo" name="estado" autocomplete="address-level1">
+          <option>Estado de México</option><option>Ciudad de México</option><option>Hidalgo</option>
+          <option>Puebla</option><option>Tlaxcala</option><option>Morelos</option><option>Querétaro</option>
+        </select>
+      </label>
+      <label class="t" for="cp">Código postal
+        <input id="cp" name="postal-code" autocomplete="postal-code" inputmode="numeric" maxlength="5" placeholder="Opcional">
+      </label>
+      <button class="btn dark" id="go" type="submit">Calcular mi flete</button>
+    </div>
+    <p id="msg" role="status" aria-live="polite"></p>
+    <div id="opts"></div>
+    <datalist id="muns"></datalist>
+  </form>
+</div></section>
 
-<footer class="wrap"><div class="in">Cons Co. Muebles &amp; Decoración · Juárez Sur 314 A, Centro, Texcoco · Mapa © colaboradores de OpenStreetMap</div></footer>
+<section class="wrap band" id="resultado"><div class="in rgrid">
+  <div class="res" aria-live="polite">
+    <span class="lab">Costo de tu flete</span>
+    <div class="total" id="total">$—</div>
+    <div id="detail">
+      <p class="empty">Llena tu dirección arriba, o toca el mapa en el lugar de entrega.</p>
+    </div>
+    <p class="warn" id="warn" hidden></p>
+    <div class="acts">
+      <a class="btn wa" id="waBtn" href="https://wa.me/525656114812" target="_blank" rel="noopener"><svg class="ico" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><use href="#wa-i"/></svg>Pedir mi envío por WhatsApp</a>
+      <a class="btn line" href="./#catalogo">Ver catálogo</a>
+    </div>
+  </div>
+  <div id="map" role="region" aria-label="Mapa: la fábrica en negro y tu entrega en rosa"></div>
+</div></section>
+
+<section class="how wrap band"><div class="in">
+  <div class="sec-h"><h2>Cómo funciona</h2></div>
+  <div class="steps">
+    <div><b>1. Escribe tu dirección</b>Con municipio basta para una idea; con calle, número y colonia el cálculo es más preciso.</div>
+    <div><b>2. Revisa el mapa</b>Si el pin rosa no quedó justo en tu casa, arrástralo o toca el mapa y el costo se recalcula.</div>
+    <div><b>3. Pide por WhatsApp</b>Mándanos tu cotización con un toque. Confirmamos el costo final y la fecha de entrega.</div>
+  </div>
+  <div class="tar">
+    <h3>Tarifa</h3>
+    <p>$100 de salida más $100 por cada tramo de 10 km de recorrido en carretera. Cada tramo iniciado cuenta completo. Entrega a pie de calle.</p>
+    <div class="trow" id="trow"></div>
+  </div>
+</div></section>
+
+<footer class="wrap band"><div class="in">
+  <div class="fgrid">
+    <div><img class="logo" src="img/logo.webp" alt="Logo de Cons Co."><p>Somos CONS CO Muebles &amp; Decoración, soluciones de mobiliario y decoración para tus espacios.</p></div>
+    <div><h4>Información</h4><ul><li><a href="./#catalogo">Catálogo</a></li><li><a href="./#promociones">Promociones</a></li><li><a href="./#entregas">Políticas de entrega</a></li></ul></div>
+    <div><h4>Contacto</h4><ul><li><a href="https://wa.me/525656114812" target="_blank" rel="noopener">WhatsApp 56 5611 4812</a></li><li><a href="https://www.facebook.com/share/1FN6htNZ7d/" target="_blank" rel="noopener">Facebook</a></li><li>Juárez Sur 314 A, Centro, Texcoco</li><li>L-V 11:00 a 19:00 · S-D 12:00 a 18:00</li></ul></div>
+  </div>
+  <p class="copy">© 2026 Cons Co. Muebles y Decoración · Distancias con OSRM y mapa © colaboradores de OpenStreetMap. El costo es aproximado.</p>
+</div></footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
@@ -113,50 +237,80 @@ footer{border-top:1px solid var(--line);padding-block:20px;font-size:13px;color:
 const SALIDA = 100;         // pesos por salida
 const POR_TRAMO = 100;      // pesos por cada tramo
 const TRAMO_KM = 10;        // kilómetros por tramo
-/* Fábrica: Calle Narciso Mendoza 33B, San Pedro Atzompa, Tecámac */
-const ORIGEN = {lat: 19.6824, lng: -99.0158, nombre: 'Fábrica Cons Co., San Pedro Atzompa, Tecámac'};
+/* Fábrica: Calle Narciso Mendoza 33B, San Pedro Atzompa, Tecámac (CP 55770) */
+const ORIGEN = {lat: 19.6824, lng: -99.0158};
 const WA = '525656114812';
+const MUNS = ['Tecámac','Ecatepec de Morelos','Texcoco','Zumpango','Tizayuca','Acolman','Teotihuacán','San Martín de las Pirámides','Atenco','Chiconcuac','Chimalhuacán','Nezahualcóyotl','La Paz','Chalco','Ixtapaluca','Coacalco de Berriozábal','Tultitlán','Tultepec','Nextlalpan','Jaltenco','Tonanitla','Cuautitlán Izcalli','Tlalnepantla de Baz','Naucalpan de Juárez','Temascalapa','Tepetlaoxtoc','Gustavo A. Madero','Iztapalapa','Venustiano Carranza','Cuauhtémoc','Azcapotzalco','Iztacalco','Pachuca de Soto','Tolcayuca'];
 
 const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const money = n => '$' + Math.round(n).toLocaleString('es-MX');
 const costo = km => {
   const tramos = Math.max(1, Math.ceil(km / TRAMO_KM - 1e-9));
   return {tramos, total: SALIDA + tramos * POR_TRAMO};
 };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-const map = L.map('map', {scrollWheelZoom: false}).setView([ORIGEN.lat, ORIGEN.lng], 11);
+$('muns').innerHTML = MUNS.map(m => '<option value="' + esc(m) + '">').join('');
+$('trow').innerHTML = [1, 2, 3, 4, 5].map(t =>
+  '<div>' + (t === 1 ? 'Hasta ' + TRAMO_KM : (t - 1) * TRAMO_KM + '–' + t * TRAMO_KM) + ' km<b>' + money(SALIDA + t * POR_TRAMO) + '</b></div>').join('');
+
+/* remember the last address on this device */
+const FIELDS = ['calle', 'colonia', 'mun', 'edo', 'cp'];
+try { const s = JSON.parse(localStorage.getItem('consco-flete') || '{}'); FIELDS.forEach(k => { if (s[k]) $(k).value = s[k]; }); } catch (e) {}
+const remember = () => { try { localStorage.setItem('consco-flete', JSON.stringify(Object.fromEntries(FIELDS.map(k => [k, $(k).value])))); } catch (e) {} };
+
+const map = L.map('map', {scrollWheelZoom: false}).setView([ORIGEN.lat, ORIGEN.lng], 10);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(map);
-const icon = c => L.divIcon({className: '', html: '<div class="pin ' + c + '"></div>', iconSize: [22, 22], iconAnchor: [11, 22]});
-L.marker([ORIGEN.lat, ORIGEN.lng], {icon: icon('o'), title: 'Fábrica'}).addTo(map).bindTooltip('Fábrica (salida)');
-let destM = null, line = null, lastLabel = '';
+const icon = c => L.divIcon({className: '', html: '<div class="pin ' + c + '"></div>', iconSize: [24, 24], iconAnchor: [12, 24]});
+L.marker([ORIGEN.lat, ORIGEN.lng], {icon: icon('o'), title: 'Fábrica'}).addTo(map).bindTooltip('Fábrica Cons Co. (salida)');
+let destM = null, line = null;
 
 const say = (t, err) => { $('msg').textContent = t; $('msg').className = err ? 'err' : ''; };
-const busy = b => { $('go').disabled = b; $('go').textContent = b ? 'Calculando…' : 'Calcular'; };
+const busy = b => { $('go').disabled = b; $('go').textContent = b ? 'Calculando…' : 'Calcular mi flete'; };
 
-async function buscar(q) {
-  const u = 'https://nominatim.openstreetmap.org/search?format=jsonv2&limit=5&countrycodes=mx&accept-language=es'
-    + '&viewbox=-99.6,20.1,-98.4,19.0&q=' + encodeURIComponent(q);
+async function nomi(params) {
+  const u = new URL('https://nominatim.openstreetmap.org/search');
+  Object.entries(Object.assign({format: 'jsonv2', limit: 5, countrycodes: 'mx', 'accept-language': 'es', viewbox: '-100.2,20.8,-97.6,18.6'}, params))
+    .forEach(([k, v]) => v && u.searchParams.set(k, v));
   const r = await fetch(u);
   if (!r.ok) throw new Error('geo');
   return r.json();
 }
 
+/* Try the most precise search first, then loosen it so an incomplete address still finds something. */
+async function buscar(a) {
+  const tries = [];
+  if (a.calle) tries.push([{street: a.calle, city: a.mun, state: a.edo, postalcode: a.cp}, '']);
+  if (a.calle) tries.push([{q: [a.calle, a.colonia, a.mun, a.edo, a.cp].filter(Boolean).join(', ')}, '']);
+  if (a.colonia) tries.push([{q: [a.colonia, a.mun, a.edo].filter(Boolean).join(', ')}, 'colonia']);
+  if (a.cp) tries.push([{postalcode: a.cp, country: 'México'}, 'código postal']);
+  if (a.mun) tries.push([{city: a.mun, state: a.edo}, 'municipio']);
+  for (let i = 0; i < tries.length; i++) {
+    if (i) await sleep(1100); // Nominatim pide máximo 1 consulta por segundo
+    const rs = await nomi(tries[i][0]);
+    if (rs.length) return {rs, aprox: tries[i][1]};
+  }
+  return {rs: [], aprox: ''};
+}
+
 async function ruta(lat, lng) {
-  const u = 'https://router.project-osrm.org/route/v1/driving/' + ORIGEN.lng + ',' + ORIGEN.lat + ';' + lng + ',' + lat
-    + '?overview=full&geometries=geojson';
+  const u = 'https://router.project-osrm.org/route/v1/driving/' + ORIGEN.lng + ',' + ORIGEN.lat + ';' + lng + ',' + lat + '?overview=full&geometries=geojson';
   const r = await fetch(u);
   if (!r.ok) throw new Error('route');
   const d = await r.json();
-  if (d.code !== 'Ok' || !d.routes?.length) throw new Error('route');
+  if (d.code !== 'Ok' || !d.routes || !d.routes.length) throw new Error('route');
   return d.routes[0];
 }
 
-async function calcular(lat, lng, label) {
+const short = s => String(s).split(',').slice(0, 4).join(',');
+
+async function calcular(lat, lng, label, aprox) {
   busy(true); say('Midiendo la ruta…');
-  lastLabel = label || ('Punto en el mapa (' + lat.toFixed(5) + ', ' + lng.toFixed(5) + ')');
+  label = label || 'Punto marcado en el mapa (' + lat.toFixed(5) + ', ' + lng.toFixed(5) + ')';
   if (!destM) {
-    destM = L.marker([lat, lng], {icon: icon('d'), draggable: true, title: 'Entrega'}).addTo(map);
-    destM.on('dragend', () => { const p = destM.getLatLng(); calcular(p.lat, p.lng); });
+    destM = L.marker([lat, lng], {icon: icon('d'), draggable: true, title: 'Tu entrega'}).addTo(map);
+    destM.on('dragend', () => { const p = destM.getLatLng(); calcular(p.lat, p.lng, '', ''); });
   } else destM.setLatLng([lat, lng]);
   try {
     const r = await ruta(lat, lng);
@@ -166,46 +320,49 @@ async function calcular(lat, lng, label) {
     line = L.geoJSON(r.geometry, {style: {color: '#c2185b', weight: 5, opacity: .85}}).addTo(map);
     map.fitBounds(line.getBounds(), {padding: [30, 30]});
     $('total').textContent = money(total);
-    $('km').textContent = km.toLocaleString('es-MX', {maximumFractionDigits: 1}) + ' km en carretera · ~' + Math.round(r.duration / 60) + ' min';
-    $('dest').textContent = 'Entrega: ' + lastLabel;
-    $('brk').innerHTML = '<li><span>Salida</span><b>' + money(SALIDA) + '</b></li>'
+    $('detail').innerHTML = '<p class="km">' + km.toLocaleString('es-MX', {maximumFractionDigits: 1}) + ' km en carretera desde la fábrica</p>'
+      + '<p class="dest">Entrega: ' + esc(label) + '</p>'
+      + '<ul class="brk"><li><span>Salida</span><b>' + money(SALIDA) + '</b></li>'
       + '<li><span>' + tramos + ' tramo' + (tramos > 1 ? 's' : '') + ' de ' + TRAMO_KM + ' km × ' + money(POR_TRAMO) + '</span><b>' + money(tramos * POR_TRAMO) + '</b></li>'
-      + '<li><span>Total del flete</span><b>' + money(total) + '</b></li>';
-    const m = 'Hola Cons Co., quiero cotizar un envío.\nDirección: ' + lastLabel + '\nDistancia: '
-      + km.toFixed(1) + ' km\nCosto calculado del flete: ' + money(total);
+      + '<li><span>Total del flete</span><b>' + money(total) + '</b></li></ul>';
+    $('warn').hidden = !aprox;
+    $('warn').textContent = aprox ? 'No encontramos la calle exacta, así que usamos el centro de tu ' + aprox + '. Arrastra el pin rosa a tu casa para un costo más preciso.' : '';
+    const m = 'Hola Cons Co., quiero cotizar el envío de un mueble.\nDirección: ' + label + '\nDistancia: ' + km.toFixed(1) + ' km\nFlete calculado: ' + money(total);
     $('waBtn').href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(m);
-    $('res').hidden = false;
     say('');
+    if (innerWidth < 900) $('resultado').scrollIntoView({block: 'start'});
   } catch (e) {
-    say('No pudimos trazar la ruta a ese punto. Intenta otra dirección o escríbenos por WhatsApp.', true);
+    say('No pudimos trazar la ruta a ese punto. Revisa la dirección o escríbenos por WhatsApp.', true);
   } finally { busy(false); }
 }
 
 $('f').addEventListener('submit', async e => {
   e.preventDefault();
-  const q = $('addr').value.trim();
-  if (!q) return;
+  const a = Object.fromEntries(FIELDS.map(k => [k, $(k).value.trim()]));
   $('opts').innerHTML = '';
-  busy(true); say('Buscando la dirección…');
+  if (!a.mun && !a.cp) { say('Escribe al menos tu municipio o tu código postal.', true); $('mun').focus(); return; }
+  remember();
+  const typed = [a.calle, a.colonia, a.mun, a.edo, a.cp].filter(Boolean).join(', ');
+  busy(true); say('Buscando tu dirección…');
   try {
-    const rs = await buscar(q);
+    const {rs, aprox} = await buscar(a);
     busy(false);
-    if (!rs.length) { say('No encontramos esa dirección. Agrega colonia y municipio, o marca el punto en el mapa.', true); return; }
-    if (rs.length === 1) { calcular(+rs[0].lat, +rs[0].lon, rs[0].display_name); return; }
-    say('Elige la dirección correcta:');
+    if (!rs.length) { say('No encontramos esa dirección. Revisa el municipio, o toca el mapa en el lugar de entrega.', true); return; }
+    if (rs.length === 1 || aprox) { calcular(+rs[0].lat, +rs[0].lon, aprox ? typed : short(rs[0].display_name), aprox); return; }
+    say('Encontramos varias opciones. Toca la tuya:');
     rs.forEach(x => {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'opt'; b.textContent = x.display_name;
-      b.addEventListener('click', () => { $('opts').innerHTML = ''; calcular(+x.lat, +x.lon, x.display_name); });
+      b.addEventListener('click', () => { $('opts').innerHTML = ''; calcular(+x.lat, +x.lon, short(x.display_name), ''); });
       $('opts').appendChild(b);
     });
   } catch (err) {
     busy(false);
-    say('No pudimos buscar la dirección en este momento. Marca el punto en el mapa o intenta de nuevo.', true);
+    say('No pudimos buscar la dirección en este momento. Toca el mapa en el lugar de entrega o intenta de nuevo.', true);
   }
 });
 
-map.on('click', ev => { $('opts').innerHTML = ''; calcular(ev.latlng.lat, ev.latlng.lng); });
+map.on('click', ev => { $('opts').innerHTML = ''; calcular(ev.latlng.lat, ev.latlng.lng, '', ''); });
 }
 </script>
 </body>
