@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Calculadora de flete · Cons Co. Muebles y Decoración</title>
-<meta name="description" content="Calcula cuánto cuesta llevar tu mueble a tu casa. $100 de salida más $100 por cada 10 km desde nuestra fábrica en Tecámac.">
+<meta name="description" content="Calcula cuánto cuesta llevar tu mueble a tu casa: escribe tu dirección y conoce el costo del envío al momento.">
 <meta name="theme-color" content="#1a1a1a">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_MX">
@@ -130,7 +130,7 @@ footer .logo{width:72px;height:72px;margin-bottom:12px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="wa-i" viewBox="0 0 32 32"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6a1.2 1.2 0 0 0-.9.4 3.6 3.6 0 0 0-1.1 2.7 6.3 6.3 0 0 0 1.3 3.3 14.4 14.4 0 0 0 5.5 4.9c2 .9 2.8.9 3.9.8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.2-.6-.4z"/></symbol></svg>
 
 <div class="topbar wrap"><div class="in">
-  <span>Envíos a domicilio desde nuestra fábrica en Tecámac</span>
+  <span>Envíos a domicilio</span>
   <a href="https://wa.me/525656114812" target="_blank" rel="noopener">¿Dudas? WhatsApp 56 5611 4812</a>
 </div></div>
 
@@ -155,11 +155,7 @@ footer .logo{width:72px;height:72px;margin-bottom:12px}
   <div class="txt">
     <span class="kick">Calculadora de flete</span>
     <h1>¿Cuánto cuesta llevar tu mueble a casa?</h1>
-    <p>Escribe tu dirección y te decimos al momento el costo del envío, medido en carretera desde nuestra fábrica en San Pedro Atzompa, Tecámac.</p>
-    <div class="price">
-      <span><b>$100</b>de salida</span>
-      <span><b>+ $100</b>por cada 10 km</span>
-    </div>
+    <p>Escribe tu dirección y te decimos al momento el costo del envío.</p>
   </div>
 
   <form class="card" id="f" autocomplete="on" novalidate>
@@ -204,7 +200,7 @@ footer .logo{width:72px;height:72px;margin-bottom:12px}
       <a class="btn line" href="./#catalogo">Ver catálogo</a>
     </div>
   </div>
-  <div id="map" role="region" aria-label="Mapa: la fábrica en negro y tu entrega en rosa"></div>
+  <div id="map" role="region" aria-label="Mapa: el punto de salida en negro y tu entrega en rosa"></div>
 </div></section>
 
 <section class="how wrap band"><div class="in">
@@ -212,12 +208,7 @@ footer .logo{width:72px;height:72px;margin-bottom:12px}
   <div class="steps">
     <div><b>1. Escribe tu dirección</b>Con municipio basta para una idea; con calle, número y colonia el cálculo es más preciso.</div>
     <div><b>2. Revisa el mapa</b>Si el pin rosa no quedó justo en tu casa, arrástralo o toca el mapa y el costo se recalcula.</div>
-    <div><b>3. Pide por WhatsApp</b>Mándanos tu cotización con un toque. Confirmamos el costo final y la fecha de entrega.</div>
-  </div>
-  <div class="tar">
-    <h3>Tarifa</h3>
-    <p>$100 de salida más $100 por cada tramo de 10 km de recorrido en carretera. Cada tramo iniciado cuenta completo. Entrega a pie de calle.</p>
-    <div class="trow" id="trow"></div>
+    <div><b>3. Pide por WhatsApp</b>Mándanos tu cotización con un toque. Confirmamos el costo final y la fecha de entrega. Entrega a pie de calle.</div>
   </div>
 </div></section>
 
@@ -237,7 +228,8 @@ footer .logo{width:72px;height:72px;margin-bottom:12px}
 const SALIDA = 100;         // pesos por salida
 const POR_TRAMO = 100;      // pesos por cada tramo
 const TRAMO_KM = 10;        // kilómetros por tramo
-/* Fábrica: Calle Narciso Mendoza 33B, San Pedro Atzompa, Tecámac (CP 55770) */
+const DESCUENTO = 100;      // se resta al costo calculado (Carlos, 19 dic 2026)
+/* Punto de salida de los envíos */
 const ORIGEN = {lat: 19.6824, lng: -99.0158};
 const WA = '525656114812';
 const MUNS = ['Tecámac','Ecatepec de Morelos','Texcoco','Zumpango','Tizayuca','Acolman','Teotihuacán','San Martín de las Pirámides','Atenco','Chiconcuac','Chimalhuacán','Nezahualcóyotl','La Paz','Chalco','Ixtapaluca','Coacalco de Berriozábal','Tultitlán','Tultepec','Nextlalpan','Jaltenco','Tonanitla','Cuautitlán Izcalli','Tlalnepantla de Baz','Naucalpan de Juárez','Temascalapa','Tepetlaoxtoc','Gustavo A. Madero','Iztapalapa','Venustiano Carranza','Cuauhtémoc','Azcapotzalco','Iztacalco','Pachuca de Soto','Tolcayuca'];
@@ -247,13 +239,11 @@ const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp
 const money = n => '$' + Math.round(n).toLocaleString('es-MX');
 const costo = km => {
   const tramos = Math.max(1, Math.ceil(km / TRAMO_KM - 1e-9));
-  return {tramos, total: SALIDA + tramos * POR_TRAMO};
+  return {tramos, total: Math.max(0, SALIDA + tramos * POR_TRAMO - DESCUENTO)};
 };
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 $('muns').innerHTML = MUNS.map(m => '<option value="' + esc(m) + '">').join('');
-$('trow').innerHTML = [1, 2, 3, 4, 5].map(t =>
-  '<div>' + (t === 1 ? 'Hasta ' + TRAMO_KM : (t - 1) * TRAMO_KM + '–' + t * TRAMO_KM) + ' km<b>' + money(SALIDA + t * POR_TRAMO) + '</b></div>').join('');
 
 /* remember the last address on this device */
 const FIELDS = ['calle', 'colonia', 'mun', 'edo', 'cp'];
@@ -263,7 +253,7 @@ const remember = () => { try { localStorage.setItem('consco-flete', JSON.stringi
 const map = L.map('map', {scrollWheelZoom: false}).setView([ORIGEN.lat, ORIGEN.lng], 10);
 L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom: 19, attribution: '© OpenStreetMap'}).addTo(map);
 const icon = c => L.divIcon({className: '', html: '<div class="pin ' + c + '"></div>', iconSize: [24, 24], iconAnchor: [12, 24]});
-L.marker([ORIGEN.lat, ORIGEN.lng], {icon: icon('o'), title: 'Fábrica'}).addTo(map).bindTooltip('Fábrica Cons Co. (salida)');
+L.marker([ORIGEN.lat, ORIGEN.lng], {icon: icon('o'), title: 'Salida'}).addTo(map).bindTooltip('Cons Co. (salida)');
 let destM = null, line = null;
 
 const say = (t, err) => { $('msg').textContent = t; $('msg').className = err ? 'err' : ''; };
@@ -315,16 +305,13 @@ async function calcular(lat, lng, label, aprox) {
   try {
     const r = await ruta(lat, lng);
     const km = r.distance / 1000;
-    const {tramos, total} = costo(km);
+    const {total} = costo(km);
     if (line) line.remove();
     line = L.geoJSON(r.geometry, {style: {color: '#c2185b', weight: 5, opacity: .85}}).addTo(map);
     map.fitBounds(line.getBounds(), {padding: [30, 30]});
     $('total').textContent = money(total);
-    $('detail').innerHTML = '<p class="km">' + km.toLocaleString('es-MX', {maximumFractionDigits: 1}) + ' km en carretera desde la fábrica</p>'
-      + '<p class="dest">Entrega: ' + esc(label) + '</p>'
-      + '<ul class="brk"><li><span>Salida</span><b>' + money(SALIDA) + '</b></li>'
-      + '<li><span>' + tramos + ' tramo' + (tramos > 1 ? 's' : '') + ' de ' + TRAMO_KM + ' km × ' + money(POR_TRAMO) + '</span><b>' + money(tramos * POR_TRAMO) + '</b></li>'
-      + '<li><span>Total del flete</span><b>' + money(total) + '</b></li></ul>';
+    $('detail').innerHTML = '<p class="km">' + km.toLocaleString('es-MX', {maximumFractionDigits: 1}) + ' km de recorrido</p>'
+      + '<p class="dest">Entrega: ' + esc(label) + '</p>';
     $('warn').hidden = !aprox;
     $('warn').textContent = aprox ? 'No encontramos la calle exacta, así que usamos el centro de tu ' + aprox + '. Arrastra el pin rosa a tu casa para un costo más preciso.' : '';
     const m = 'Hola Cons Co., quiero cotizar el envío de un mueble.\nDirección: ' + label + '\nDistancia: ' + km.toFixed(1) + ' km\nFlete calculado: ' + money(total);
